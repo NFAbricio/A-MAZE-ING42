@@ -4,7 +4,7 @@ import sys
 from mazegen.maze import Maze
 from mazegen.generator import generate_maze
 from utils.config_parser import ConfigError, parse_config
-
+from utils.export_utils import write_output
 
 def main() -> None:
     if len(sys.argv) != 2:
@@ -17,7 +17,8 @@ def main() -> None:
         maze = Maze(config.width, config.height,
                     config.entry, config.exit_position)
         generate_maze(maze, config.perfect)
-    except (ConfigError, ValueError) as error:
+        write_output(maze, "", config.output_file)
+    except (ConfigError, ValueError, OSError) as error:
         print(f"Error: {error}")
         sys.exit(1)
 
