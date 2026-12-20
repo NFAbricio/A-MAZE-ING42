@@ -1,5 +1,5 @@
 from collections import deque
-from mazegen.Maze import Maze
+from .maze import Maze
 
 def bfs_solve_maze(maze: Maze) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
 
@@ -7,10 +7,10 @@ def bfs_solve_maze(maze: Maze) -> tuple[list[tuple[int, int]], list[tuple[int, i
     height = maze.grade_height
     width = maze.grade_width
     x1, y1 = maze.entry
-    x2, y2 = maze.exit
+    x2, y2 = maze.exit_position
 
-    (entry_y, entry_x) = (x1 * 2 + 1), (y1 * 2 + 1)
-    (exit_y, exit_x) = (x2 * 2 + 1), (y2 * 2 + 1)
+    (entry_y, entry_x) = (y1 * 2 + 1), (x1 * 2 + 1)
+    (exit_y, exit_x) = (y2 * 2 + 1), (x2 * 2 + 1)
 
     queue: deque[tuple[int, int]] = deque()
     visited: set[tuple[int, int]] = set()

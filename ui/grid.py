@@ -1,5 +1,9 @@
 from typing import List
 
+def hex_to_grid(hexa: list[str]) -> list[list[int]]:
+    grid: list[list[int]] = [[int(column,16) for column in row] for row in hexa]
+    return grid
+
 def init_grid(grid: list[list[int]], height: int, width: int) -> list[list[int]]:
     # Criação da grid visual
     total_rows = 2 * height + 1

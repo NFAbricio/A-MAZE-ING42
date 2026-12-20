@@ -1,5 +1,4 @@
-from colors import ColorManager
-from grid import map_logical_path_to_visual
+from .colors import ColorManager
 
 def print_visual_grid(
     v_grid: list[list[int]], 
@@ -9,9 +8,11 @@ def print_visual_grid(
     path: list[tuple[int, int]] | None = None
 ) -> None:
     # 1. Obtém o conjunto de coordenadas visuais do caminho 🗺️
-    path_points = map_logical_path_to_visual(path) if path else set()
+    path_points = set(path) if path else set()
     wall_color = color_manager.current_palette.wall_color
-    
+
+    start = (start[1] * 2 + 1, start[0] * 2 + 1) if start else None
+    end = (end[1] * 2 + 1, end[0] * 2 + 1) if end else None
     # 2. Percorre a matriz e desenha cada caractere 🖨️
     for r, row in enumerate(v_grid):
         line_chars = []

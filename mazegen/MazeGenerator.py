@@ -1,5 +1,5 @@
 import random
-from mazegen.Maze import Maze
+from mazegen.maze import Maze
 from mazegen.solver import bfs_solve_maze
 from mazegen.generator import (dfs_generator, 
                                apply_entry_exit,
@@ -73,5 +73,4 @@ class MazeGenerator:
 
     def export(self, output_file: str) -> None:
         #export information do txt file
-
         export_maze(self.maze, self.path, output_file)
