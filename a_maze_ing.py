@@ -10,7 +10,7 @@ from ui.renderer import print_visual_grid
 from utils.hex_utils import maze_to_hex_lines
 from ui.grid import hex_to_grid, init_grid
 from ui.colors import ColorManager
-from ui.ui_utils import clear_terminal
+from ui.ui_utils import clear_terminal, print_terminal
 
 def main() -> None:
     if len(sys.argv) != 2:
@@ -32,10 +32,10 @@ def main() -> None:
                 generate_maze(maze, config.perfect)
                 write_output(maze, "", config.output_file)
                 hex_lines:list[list[int]] = hex_to_grid(maze_to_hex_lines(maze))
-                v_grid = init_grid(hex_lines, config.height, config.width)
+                v_grid = init_grid(hex_to_grid(maze_to_hex_lines(maze)), config.height, config.width)
                 solution_path = bfs_solve_maze(maze)[0]
                 path=solution_path if show_path else None
-                print_visual_grid(v_grid, c_mngr, maze.entry, maze.exit_position, path)
+                print_visual_grid(maze.grade, c_mngr, maze.entry, maze.exit_position, path)
             elif (user_opt == 2):
                 show_path = not show_path
                 path=solution_path if show_path else None
@@ -46,12 +46,18 @@ def main() -> None:
             try:
                 while True:
                     try:
-                        print_visual_grid(v_grid, c_mngr, maze.entry, maze.exit_position, path)
-                        user_opt = int(input("Choice (1-4)"))
+                        print_terminal(show_path, c_mngr)
+                        print(" [1] Regenerate maze\n",
+            "[2] Show/Hide solution path\n",
+            "[3] Rotate palette\n",
+            "[4] Quit\n")
+                        user_opt = int(input("\n\033[1;95m>>\033[0m Choice (1-4)"))
                         if user_opt in range(1,5):
                             break
                     except ValueError:
                         clear_terminal() 
+                        print_visual_grid(v_grid, c_mngr, maze.entry, maze.exit_position, path)
+
             except (KeyboardInterrupt, EOFError):
                 break
     except (ConfigError, ValueError, OSError) as error:

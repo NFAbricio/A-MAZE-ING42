@@ -8,7 +8,11 @@ class ColorPalette:
 
     name: str
     wall_color: str
-    accent_color: str
+    path_color: str
+    logo_color: str
+    entry_color: str
+    exit_color: str
+    theme_color: str
 
 
 class ColorManager:
@@ -27,17 +31,19 @@ class ColorManager:
         """Initialize available palettes and the default active palette."""
         self._palettes: List[ColorPalette] = [
             ColorPalette(
-                name="Cyber Blue", wall_color="\033[94m", accent_color="\033[34m"
+                name="Arctic Frost", wall_color="\033[34m", path_color="\033[96m", entry_color="\033[92m", exit_color="\033[91m", logo_color="\033[97m",  theme_color="\033[96m"
             ),
             ColorPalette(
-                name="Emerald", wall_color="\033[32m", accent_color="\033[92m"
+                name="Crimson Ember", wall_color="\033[31m", path_color="\033[93m", entry_color="\033[96m", exit_color="\033[97m", logo_color="\033[33m", theme_color="\033[91m"
             ),
             ColorPalette(
-                name="Neon Purple", wall_color="\033[35m", accent_color="\033[95m"
+                name="Toxic Acid", wall_color="\033[32m", path_color="\033[95m", entry_color="\033[97m", exit_color="\033[91m", logo_color="\033[93m", theme_color="\033[92m"
             ),
-            ColorPalette(name="Solar", wall_color="\033[33m", accent_color="\033[93m"),
             ColorPalette(
-                name="Monochrome", wall_color="\033[97m", accent_color="\033[90m"
+                name="Synthwave", wall_color="\033[35m", path_color="\033[96m", entry_color="\033[92m", exit_color="\033[93m", logo_color="\033[97m", theme_color="\033[95m"
+                ),
+            ColorPalette(
+                name="Amber Noir", wall_color="\033[90m", path_color="\033[93m", entry_color="\033[92m", exit_color="\033[91m", logo_color="\033[97m", theme_color="\033[93m"
             ),
         ]
         self._current_index: int = 0
