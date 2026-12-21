@@ -1,8 +1,8 @@
-def path_to_directions(path: list[tuple[int,int]]) -> str:
+def path_to_directions(path: list[tuple[int, int]]) -> str:
 
     path_str: list[str] = []
 
-    for i in range(0,len(path) - 1, 2):
+    for i in range(0, len(path) - 1, 2):
         (y, x) = path[i]
         (dy, dx) = path[i + 1]
 
@@ -15,6 +15,3 @@ def path_to_directions(path: list[tuple[int,int]]) -> str:
         elif dx > x:
             path_str.append("E")
     return "".join(path_str)
-
-
-       

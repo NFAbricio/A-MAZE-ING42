@@ -31,19 +31,49 @@ class ColorManager:
         """Initialize available palettes and the default active palette."""
         self._palettes: List[ColorPalette] = [
             ColorPalette(
-                name="Arctic Frost", wall_color="\033[34m", path_color="\033[96m", entry_color="\033[92m", exit_color="\033[91m", logo_color="\033[97m",  theme_color="\033[96m"
+                name="Arctic Frost",
+                wall_color="\033[34m",
+                path_color="\033[96m",
+                entry_color="\033[92m",
+                exit_color="\033[91m",
+                logo_color="\033[97m",
+                theme_color="\033[96m"
             ),
             ColorPalette(
-                name="Crimson Ember", wall_color="\033[31m", path_color="\033[93m", entry_color="\033[96m", exit_color="\033[97m", logo_color="\033[33m", theme_color="\033[91m"
+                name="Crimson Ember",
+                wall_color="\033[31m",
+                path_color="\033[93m",
+                entry_color="\033[96m",
+                exit_color="\033[97m",
+                logo_color="\033[33m",
+                theme_color="\033[91m"
             ),
             ColorPalette(
-                name="Toxic Acid", wall_color="\033[32m", path_color="\033[95m", entry_color="\033[97m", exit_color="\033[91m", logo_color="\033[93m", theme_color="\033[92m"
+                name="Toxic Acid",
+                wall_color="\033[32m",
+                path_color="\033[95m",
+                entry_color="\033[97m",
+                exit_color="\033[91m",
+                logo_color="\033[93m",
+                theme_color="\033[92m"
             ),
             ColorPalette(
-                name="Synthwave", wall_color="\033[35m", path_color="\033[96m", entry_color="\033[92m", exit_color="\033[93m", logo_color="\033[97m", theme_color="\033[95m"
+                name="Synthwave",
+                wall_color="\033[35m",
+                path_color="\033[96m",
+                entry_color="\033[92m",
+                exit_color="\033[93m",
+                logo_color="\033[97m",
+                theme_color="\033[95m"
                 ),
             ColorPalette(
-                name="Amber Noir", wall_color="\033[90m", path_color="\033[93m", entry_color="\033[92m", exit_color="\033[91m", logo_color="\033[97m", theme_color="\033[93m"
+                name="Amber Noir",
+                wall_color="\033[90m",
+                path_color="\033[93m",
+                entry_color="\033[92m",
+                exit_color="\033[91m",
+                logo_color="\033[97m",
+                theme_color="\033[93m"
             ),
         ]
         self._current_index: int = 0
@@ -53,7 +83,7 @@ class ColorManager:
         """Return the currently selected color palette."""
         return self._palettes[self._current_index]
 
-    def cycle_palette(self) -> ColorPalette:
+    def cycle_palette(self) -> int:
         """Cycle to the next wall color palette and return it."""
         self._current_index = (self._current_index + 1) % len(self._palettes)
         return self._current_index

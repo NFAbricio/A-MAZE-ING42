@@ -1,7 +1,9 @@
 from collections import deque
 from .maze import Maze
 
-def bfs_solve_maze(maze: Maze) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
+
+def bfs_solve_maze(maze: Maze) -> tuple[list[tuple[int, int]],
+                                        list[tuple[int, int]]]:
 
     grid = maze.grade
     height = maze.grade_height
@@ -14,8 +16,8 @@ def bfs_solve_maze(maze: Maze) -> tuple[list[tuple[int, int]], list[tuple[int, i
 
     queue: deque[tuple[int, int]] = deque()
     visited: set[tuple[int, int]] = set()
-    explored: list[tuple[int, int]] = [] # show pathfinder animation
-    parent: dict[tuple[int, int], tuple[int, int]] = {} #prev and curr pos
+    explored: list[tuple[int, int]] = []  # show pathfinder animation
+    parent: dict[tuple[int, int], tuple[int, int]] = {}  # prev and curr pos
 
     start = (entry_y, entry_x)
     end = (exit_y, exit_x)
@@ -41,15 +43,15 @@ def bfs_solve_maze(maze: Maze) -> tuple[list[tuple[int, int]], list[tuple[int, i
             new_y = y + dy
             new_x = x + dx
 
-            #check if  new y and x are in maze bonds
+            #  check if  new y and x are in maze bonds
             if not (0 <= new_y < height and 0 <= new_x < width):
                 continue
 
-            #check if its logo
+            #   check if its logo
             if grid[new_y][new_x] == 1 or grid[new_y][new_x] == 2:
                 continue
 
-            #chek if it is visited
+            # chek if it is visited
             if (new_y, new_x) in visited:
                 continue
 
@@ -59,7 +61,7 @@ def bfs_solve_maze(maze: Maze) -> tuple[list[tuple[int, int]], list[tuple[int, i
             queue.append((new_y, new_x))
 
     try:
-        #reconstruct path
+        # reconstruct path
         path: list[tuple[int, int]] = []
         current = end
 
@@ -68,7 +70,7 @@ def bfs_solve_maze(maze: Maze) -> tuple[list[tuple[int, int]], list[tuple[int, i
             current = parent[current]
 
         path.append(start)
-        #get the result from start
+        # get the result from start
         path.reverse()
 
     except KeyError:

@@ -1,11 +1,12 @@
 import random
-from mazegen.maze import Maze
-from mazegen.solver import bfs_solve_maze
-from mazegen.generator import (dfs_generator, 
-                               validate_entry_exit,
-                               check_open_areas,
-                               break_walls,
-                               add_42_logo)
+from .maze import Maze
+from .solver import bfs_solve_maze
+from .generator import (dfs_generator,
+                        validate_entry_exit,
+                        check_open_areas,
+                        break_walls,
+                        add_42_logo)
+
 
 class MazeGenerator:
     def __init__(self,
@@ -14,7 +15,7 @@ class MazeGenerator:
                  entry: tuple[int, int],
                  exit: tuple[int, int],
                  perfect: bool,
-                 seed: int| None) -> None:
+                 seed: int | None) -> None:
         self.width = width
         self.height = height
         self.entry = entry
@@ -38,11 +39,11 @@ class MazeGenerator:
                 )
                 logo_pos = add_42_logo(maze)
                 if not logo_pos:
-                    print("logo_pos(): The maze is not big enough do show the 42 logo")
-                
+                    print("logo_pos(): "
+                          "The maze is not big enough do show the 42 logo")
+
                 validate_entry_exit(maze)
                 dfs_generator(maze)
-
 
                 if not check_open_areas(maze):
                     continue
@@ -56,11 +57,12 @@ class MazeGenerator:
                     self.maze = maze
                     return maze
             raise ValueError("Generate maze()> could not generate a maze")
-        
+
         except (KeyError, Exception) as e:
             raise ValueError(f"generate_maze(): {e}")
 
-    def solve(self, algorithm: str) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
+    def solve(self, algorithm: str) -> tuple[list[tuple[int, int]],
+                                             list[tuple[int, int]]]:
         if algorithm == "bfs":
             path, explored = bfs_solve_maze(self.maze)
         else:
@@ -69,7 +71,3 @@ class MazeGenerator:
         self.path = path
         self.explored = explored
         return path, explored
-
-"""     def export(self, output_file: str) -> None:
-        #export information do txt file
-        export_maze(self.maze, self.path, output_file) """
