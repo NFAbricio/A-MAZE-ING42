@@ -57,3 +57,4 @@ def write_output(maze: Maze, path: str, filename: str) -> None:
         file.write(f"{ex},{ey}\n")
         file.write(f"{sx},{sy}\n")
         file.write(path + "\n")
+

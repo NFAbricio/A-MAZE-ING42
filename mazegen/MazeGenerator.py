@@ -2,11 +2,10 @@ import random
 from mazegen.maze import Maze
 from mazegen.solver import bfs_solve_maze
 from mazegen.generator import (dfs_generator, 
-                               apply_entry_exit,
+                               validate_entry_exit,
                                check_open_areas,
                                break_walls,
                                add_42_logo)
-from utils.export_utils import export_maze
 
 class MazeGenerator:
     def __init__(self,
@@ -37,19 +36,19 @@ class MazeGenerator:
                     self.entry,
                     self.exit
                 )
-
+                logo_pos = add_42_logo(maze)
+                if not logo_pos:
+                    print("logo_pos(): The maze is not big enough do show the 42 logo")
+                
+                validate_entry_exit(maze)
                 dfs_generator(maze)
-                apply_entry_exit(maze)
+
 
                 if not check_open_areas(maze):
                     continue
 
-                logo_pos = add_42_logo(maze)
-                if not logo_pos:
-                    print("logo_pos(): The maze is not big enough do show the 42 logo")
-
                 if not self.perfect:
-                    break_walls(maze, logo_pos)
+                    break_walls(maze)
 
                 path, _ = bfs_solve_maze(maze)
                 if path:
@@ -71,6 +70,6 @@ class MazeGenerator:
         self.explored = explored
         return path, explored
 
-    def export(self, output_file: str) -> None:
+"""     def export(self, output_file: str) -> None:
         #export information do txt file
-        export_maze(self.maze, self.path, output_file)
+        export_maze(self.maze, self.path, output_file) """

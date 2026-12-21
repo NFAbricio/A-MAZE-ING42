@@ -11,6 +11,7 @@ from utils.hex_utils import maze_to_hex_lines
 from ui.grid import hex_to_grid, init_grid
 from ui.colors import ColorManager
 from ui.ui_utils import clear_terminal, print_terminal
+from utils.path_utils import path_to_directions
 
 def main() -> None:
     if len(sys.argv) != 2:
@@ -30,19 +31,18 @@ def main() -> None:
                 maze = Maze(config.width, config.height,
                                 config.entry, config.exit_position)
                 generate_maze(maze, config.perfect)
-                write_output(maze, "", config.output_file)
-                hex_lines:list[list[int]] = hex_to_grid(maze_to_hex_lines(maze))
-                v_grid = init_grid(hex_to_grid(maze_to_hex_lines(maze)), config.height, config.width)
+                
                 solution_path = bfs_solve_maze(maze)[0]
+                write_output(maze, path_to_directions(solution_path), config.output_file)
                 path=solution_path if show_path else None
                 print_visual_grid(maze.grade, c_mngr, maze.entry, maze.exit_position, path)
             elif (user_opt == 2):
                 show_path = not show_path
                 path=solution_path if show_path else None
-                print_visual_grid(v_grid, c_mngr, maze.entry, maze.exit_position, path)
+                print_visual_grid(maze.grade, c_mngr, maze.entry, maze.exit_position, path)
             elif (user_opt == 3):
                 c_mngr.cycle_palette()
-                print_visual_grid(v_grid, c_mngr, maze.entry, maze.exit_position, path)
+                print_visual_grid(maze.grade, c_mngr, maze.entry, maze.exit_position, path)
             try:
                 while True:
                     try:
@@ -51,12 +51,12 @@ def main() -> None:
             "[2] Show/Hide solution path\n",
             "[3] Rotate palette\n",
             "[4] Quit\n")
-                        user_opt = int(input("\n\033[1;95m>>\033[0m Choice (1-4)"))
+                        user_opt = int(input("\n\033[1;95m>>\033[0m Choice (1-4): "))
                         if user_opt in range(1,5):
                             break
                     except ValueError:
                         clear_terminal() 
-                        print_visual_grid(v_grid, c_mngr, maze.entry, maze.exit_position, path)
+                        print_visual_grid(maze.grade, c_mngr, maze.entry, maze.exit_position, path)
 
             except (KeyboardInterrupt, EOFError):
                 break

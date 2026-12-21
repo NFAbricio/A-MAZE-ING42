@@ -1,5 +1,9 @@
-ui/__pychache__/
 __pycache__/
-mazegen/__pycache__/
-utils/__pycache__/
 *.pyc
+.venv/
+.vscode/
+dist/
+.mypy_cache/
+.pytest_cache/
+*.egg-info/
+build/
